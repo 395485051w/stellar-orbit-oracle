@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit Funding Oracle — anchored funding/basis snapshots</title>
+<meta name="description" content="Perpetual funding-rate and basis crowding snapshots, SHA-256 hashed and anchored on Stellar testnet so anyone can verify what the monitor showed.">
+<style>
+  :root { --bg:#0b1020; --card:#141b33; --line:#26305a; --text:#e8ecf8; --dim:#9aa6c7;
+          --accent:#7dd3fc; --good:#4ade80; --bad:#f87171; --warn:#fbbf24; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:16px/1.55 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; }
+  main { max-width:980px; margin:0 auto; padding:32px 20px 56px; }
+  h1 { font-size:30px; margin:0 0 6px; }
+  h2 { font-size:20px; margin:36px 0 12px; }
+  .sub { color:var(--dim); margin:0 0 8px; }
+  .badge { display:inline-block; border:1px solid var(--line); border-radius:999px;
+           padding:2px 10px; font-size:13px; color:var(--accent); margin-right:6px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin-top:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+  .card .k { color:var(--dim); font-size:13px; text-transform:uppercase; letter-spacing:.04em; }
+  .card .v { font-size:26px; font-weight:650; margin-top:2px; }
+  .card .d { color:var(--dim); font-size:13px; }
+  table { width:100%; border-collapse:collapse; background:var(--card);
+          border:1px solid var(--line); border-radius:12px; overflow:hidden; font-size:14px; }
+  th,td { text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--dim); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+  tr:last-child td { border-bottom:none; }
+  .scroll { max-height:420px; overflow:auto; border-radius:12px; }
+  .mono { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13px; word-break:break-all; }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .pos { color:var(--good); } .neg { color:var(--bad); }
+  ol li { margin-bottom:8px; }
+  code { background:#0e1530; border:1px solid var(--line); border-radius:6px; padding:1px 6px;
+         font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13px; }
+  pre { background:#0e1530; border:1px solid var(--line); border-radius:12px; padding:14px 16px; overflow:auto; }
+  pre code { background:none; border:none; padding:0; }
+  footer { color:var(--dim); font-size:13px; margin-top:44px; border-top:1px solid var(--line); padding-top:16px; }
+  #error { display:none; border:1px solid var(--warn); color:var(--warn);
+           border-radius:12px; padding:14px 16px; margin-top:16px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🛰️ Orbit Funding Oracle</h1>
+  <p class="sub">Perpetual funding-rate / basis crowding snapshots, hashed and anchored on
+     Stellar testnet — so anyone can verify later exactly what the monitor showed,
+     with no trust in screenshots and no editable history.</p>
+  <p><span class="badge">Stellar Hacks: Full Orbit</span><span class="badge">Stellar testnet</span><span class="badge">manageData anchoring</span></p>
+
+  <div id="error"></div>
+
+  <h2>Latest anchored snapshot</h2>
+  <p class="sub" id="latest-meta">Loading history.json…</p>
+  <div class="cards" id="cards"></div>
+
+  <h2>Crowding alerts in latest snapshot</h2>
+  <p class="sub">Flagged when |funding| ≥ 0.05%, |basis| ≥ 0.2%, or funding and basis
+     disagree in sign (divergence). Sorted by |funding|, largest first.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Symbol</th><th>Market</th><th>Funding %</th><th>Basis %</th><th>Signal</th></tr></thead>
+    <tbody id="alerts"><tr><td colspan="5">Loading…</td></tr></tbody>
+  </table></div>
+
+  <h2>Alert trend across anchored snapshots</h2>
+  <p class="sub">Crowding alerts per hourly anchor — the series itself is anchored, so it cannot be backfilled.</p>
+  <div class="card" id="trend" style="padding:18px"></div>
+
+  <h2>Anchored history</h2>
+  <p class="sub">Every entry below was written to Stellar testnet in its own transaction.
+     Open the transaction on stellar.expert to see the <code>funding_snapshot_sha256</code>
+     manageData operation.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Snapshot time (UTC)</th><th>SHA-256</th><th>Transaction</th><th>Contracts</th><th>Alerts</th><th>Median funding %</th></tr></thead>
+    <tbody id="history"><tr><td colspan="6">Loading…</td></tr></tbody>
+  </table></div>
+
+  <h2>How verification works</h2>
+  <ol>
+    <li><code>snapshot.mjs</code> fetches the top 100 perpetual contracts from CoinGecko's
+        derivatives endpoint, computes crowding alerts, canonicalizes the snapshot as JSON
+        and SHA-256 hashes it.</li>
+    <li><code>anchor.mjs</code> writes that hash, the snapshot timestamp and the alert count
+        to a Stellar testnet account as <code>manageData</code> entries
+        (<code>funding_snapshot_sha256</code>, <code>funding_snapshot_ts</code>,
+        <code>funding_alerts</code>) in a transaction memo'd <code>orbit-funding-oracle</code>,
+        then appends the entry to <code>history.json</code> and archives the full snapshot
+        under <code>snapshots/</code>.</li>
+    <li>Anyone can re-hash an archived snapshot and compare it with the hash inside the
+        anchoring transaction. If a single funding rate were edited after the fact, the
+        hash would not match.</li>
+  </ol>
+  <pre><code>npm install
+node snapshot.mjs   # fetch + hash a fresh snapshot
+node anchor.mjs     # anchor it on Stellar testnet, append to history.json
+node verify.mjs     # latest: recompute hash vs on-chain data entry → MATCH ✓
+node verify.mjs --tx &lt;txHash&gt; --snapshot snapshots/&lt;sha-prefix&gt;.json   # any historical entry
+python3 -m http.server 8000   # then open http://localhost:8000 for this dashboard</code></pre>
+
+  <footer>
+    <p>Market data: <a href="https://www.coingecko.com/en/api" rel="noopener">CoinGecko</a>
+       derivatives API (keyless). Funding and basis values are shown as reported by CoinGecko.
+       Anchoring account and transactions are on Stellar <strong>testnet</strong> — no real funds.
+       Built for Stellar Hacks: Full Orbit (Dec 14–29, 2026).</p>
+  </footer>
+</main>
+<script>
+'use strict';
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g,
+  (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pct = (x) => (x == null ? '—' : (x >= 0 ? '+' : '') + Number(x).toFixed(4));
+const cls = (x) => (x >= 0 ? 'pos' : 'neg');
+const shortTime = (iso) => esc(String(iso || '').replace('T', ' ').replace(/\.\d+Z$/, 'Z'));
+
+function signal(a) {
+  const tags = [];
+  if (Math.abs(a.f) >= 0.05) tags.push('extreme funding');
+  if (Math.abs(a.b) >= 0.2) tags.push('basis extreme');
+  if (a.f !== 0 && a.b !== 0 && Math.sign(a.f) !== Math.sign(a.b)) tags.push('divergence');
+  return tags.join(' · ') || '—';
+}
+
+async function main() {
+  let entries;
+  try {
+    const r = await fetch('history.json', { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    entries = await r.json();
+    if (!Array.isArray(entries) || entries.length === 0) throw new Error('history.json is empty');
+  } catch (e) {
+    const box = document.getElementById('error');
+    box.style.display = 'block';
+    box.textContent = 'Could not load history.json (' + e.message + '). ' +
+      'Serve this folder over HTTP first: python3 -m http.server 8000';
+    document.getElementById('latest-meta').textContent = '';
+    return;
+  }
+  const sorted = [...entries].sort((a, b) => String(b.ts).localeCompare(String(a.ts)));
+  const latest = sorted[0];
+  const m = latest.metrics || {};
+
+  document.getElementById('latest-meta').innerHTML =
+    'Snapshot <strong>' + shortTime(latest.ts) + '</strong> · SHA-256 <span class="mono">' +
+    esc(latest.sha256) + '</span><br>Anchored in tx <a class="mono" rel="noopener" href="' +
+    esc(latest.explorer || ('https://stellar.expert/explorer/testnet/tx/' + latest.tx)) + '">' +
+    esc(latest.tx) + '</a> · account <a class="mono" rel="noopener" ' +
+    'href="https://stellar.expert/explorer/testnet/account/' + esc(latest.account) + '">' +
+    esc(latest.account) + '</a>';
+
+  const maxF = m.maxAbsFunding, maxB = m.maxAbsBasis;
+  const cards = [
+    ['Contracts tracked', m.contracts ?? '—', 'top perpetuals by CoinGecko order'],
+    ['Crowding alerts', m.alerts ?? '—', (m.divergences ?? '—') + ' funding/basis divergences'],
+    ['Extreme funding', m.extremeFunding ?? '—', '|funding| ≥ 0.05%'],
+    ['Basis extremes', m.basisExtremes ?? '—', '|basis| ≥ 0.2%'],
+    ['Median funding %', pct(m.medianFunding), 'across tracked contracts'],
+    ['Largest |funding|', maxF ? pct(maxF.f) + '%' : '—',
+      maxF ? esc(maxF.s) + ' · ' + esc(maxF.m) : ''],
+    ['Largest |basis|', maxB ? pct(maxB.b) + '%' : '—',
+      maxB ? esc(maxB.s) + ' · ' + esc(maxB.m) : ''],
+    ['Anchored snapshots', entries.length, 'all verifiable on testnet'],
+  ];
+  document.getElementById('cards').innerHTML = cards.map(([k, v, d]) =>
+    '<div class="card"><div class="k">' + esc(k) + '</div><div class="v">' + esc(v) +
+    '</div><div class="d">' + d + '</div></div>').join('');
+
+  const alerts = [...(latest.alerts || [])].sort((a, b) => Math.abs(b.f) - Math.abs(a.f));
+  document.getElementById('alerts').innerHTML = alerts.length ? alerts.map((a) =>
+    '<tr><td class="mono">' + esc(a.s) + '</td><td>' + esc(a.m) + '</td>' +
+    '<td class="' + cls(a.f) + '">' + pct(a.f) + '</td>' +
+    '<td class="' + cls(a.b) + '">' + pct(a.b) + '</td>' +
+    '<td>' + esc(signal(a)) + '</td></tr>').join('')
+    : '<tr><td colspan="5">No alerts in the latest snapshot.</td></tr>';
+
+  const chrono = [...entries].sort((a, b) => String(a.ts).localeCompare(String(b.ts)));
+  const vals = chrono.map((e) => (e.metrics || {}).alerts || 0);
+  const W = 920, H = 160, pad = 34, maxV = Math.max(...vals, 1);
+  const pts = vals.map((v, i) => [pad + i * (W - 2 * pad) / Math.max(vals.length - 1, 1),
+    H - pad - v / maxV * (H - 2 * pad)]);
+  document.getElementById('trend').innerHTML =
+    '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="alerts trend">' +
+    '<polyline fill="none" stroke="#7dd3fc" stroke-width="2.5" points="' +
+    pts.map((p) => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ') + '"/>' +
+    pts.map((p, i) => '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="4" fill="#4ade80"/>' +
+      '<text x="' + p[0] + '" y="' + (p[1] - 10) + '" fill="#e8ecf8" font-size="13" text-anchor="middle">' +
+      vals[i] + '</text><text x="' + p[0] + '" y="' + (H - 8) +
+      '" fill="#9aa6c7" font-size="11" text-anchor="middle">' +
+      esc(String(chrono[i].ts).slice(5, 16).replace('T', ' ')) + '</text>').join('') + '</svg>';
+
+  document.getElementById('history').innerHTML = sorted.map((e) => {
+    const em = e.metrics || {};
+    const url = e.explorer || ('https://stellar.expert/explorer/testnet/tx/' + e.tx);
+    return '<tr><td>' + shortTime(e.ts) + '</td>' +
+      '<td class="mono" title="' + esc(e.sha256) + '">' + esc(String(e.sha256).slice(0, 12)) + '…</td>' +
+      '<td><a class="mono" rel="noopener" href="' + esc(url) + '">' +
+        esc(String(e.tx).slice(0, 12)) + '…</a></td>' +
+      '<td>' + esc(em.contracts ?? '—') + '</td><td>' + esc(em.alerts ?? '—') + '</td>' +
+      '<td class="' + cls(em.medianFunding || 0) + '">' + pct(em.medianFunding) + '</td></tr>';
+  }).join('');
+}
+main();
+</script>
+</body>
+</html>

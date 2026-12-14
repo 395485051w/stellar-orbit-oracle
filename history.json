@@ -1,0 +1,1088 @@
+[
+  {
+    "ts": "2026-12-14T16:25:05.200Z",
+    "anchoredAt": null,
+    "sha256": "703c36aceeb50e3f5ff73e6c1949329ebcbe65a657e1a1690a7594d47b82961c",
+    "tx": "372225abe8edaebdea5a50b982278ca7aa6a2e92c2e9d33f9900f2baf11faa02",
+    "account": "GBJ2JNMAWGOXJ7DXKF3WJMVJU7ZJYLVKC4A47R3YXJBNISRYJPTEKDLS",
+    "network": "testnet",
+    "explorer": "https://stellar.expert/explorer/testnet/tx/372225abe8edaebdea5a50b982278ca7aa6a2e92c2e9d33f9900f2baf11faa02",
+    "snapshotFile": "snapshots/703c36aceeb5.json",
+    "metrics": {
+      "contracts": 100,
+      "alerts": 37,
+      "extremeFunding": 1,
+      "basisExtremes": 1,
+      "divergences": 37,
+      "medianFunding": 0.000669,
+      "maxAbsFunding": {
+        "s": "ANTUSDT",
+        "m": "Binance (Futures)",
+        "f": -0.05447199999999999
+      },
+      "maxAbsBasis": {
+        "s": "SOL/USDT",
+        "m": "CoinW (Futures)",
+        "b": -0.24208888120352856
+      }
+    },
+    "alerts": [
+      {
+        "s": "ANTUSDT",
+        "m": "Binance (Futures)",
+        "f": -0.05447199999999999,
+        "b": 0.18081586391136714
+      },
+      {
+        "s": "BNBUSDT",
+        "m": "Binance (Futures)",
+        "f": 0.005854,
+        "b": -0.06049457981880084
+      },
+      {
+        "s": "BTCUSD_PERP",
+        "m": "Binance (Futures)",
+        "f": -0.0015739999999999999,
+        "b": 0.05999365442742313
+      },
+      {
+        "s": "BTCUSDC",
+        "m": "Binance (Futures)",
+        "f": -0.004599,
+        "b": 0.05254872498361429
+      },
+      {
+        "s": "ETHUSDC",
+        "m": "Binance (Futures)",
+        "f": -0.005892,
+        "b": 0.04576251813230748
+      },
+      {
+        "s": "GOOGLUSDT",
+        "m": "Binance (Futures)",
+        "f": 0.011014,
+        "b": -0.05041290677624549
+      },
+      {
+        "s": "NVDAUSDT",
+        "m": "Binance (Futures)",
+        "f": 0.012005,
+        "b": -0.07806169665809194
+      },
+      {
+        "s": "SKHYNIXUSDT",
+        "m": "Binance (Futures)",
+        "f": 0.011287,
+        "b": -0.11314915292693466
+      },
+      {
+        "s": "XAGUSDT",
+        "m": "Binance (Futures)",
+        "f": 0.00296,
+        "b": -0.08636480433758702
+      },
+      {
+        "s": "XAUUSDT",
+        "m": "Binance (Futures)",
+        "f": 0.003706,
+        "b": -0.03322985732144648
+      },
+      {
+        "s": "XRPUSDT",
+        "m": "Binance (Futures)",
+        "f": -0.003265,
+        "b": 0.08122396170267392
+      },
+      {
+        "s": "BTCF0:USTF0",
+        "m": "Bitfinex (Futures)",
+        "f": 0.012784,
+        "b": -0.07539188273174112
+      },
+      {
+        "s": "BTC/USDT",
+        "m": "CoinW (Futures)",
+        "f": 0.000322,
+        "b": -0.14280629195199981
+      },
+      {
+        "s": "ETH/USDC",
+        "m": "CoinW (Futures)",
+        "f": 0.003934,
+        "b": -0.08408186702758917
+      },
+      {
+        "s": "ETH/USDT",
+        "m": "CoinW (Futures)",
+        "f": 0.000915,
+        "b": -0.14346908241273384
+      },
+      {
+        "s": "SOL/USDT",
+        "m": "CoinW (Futures)",
+        "f": 0.0018430000000000002,
+        "b": -0.24208888120352856
+      },
+      {
+        "s": "ETHUSD-PERP",
+        "m": "Crypto.com Exchange (Futures)",
+        "f": -0.0013162999999999998,
+        "b": 0.0006840693919985023
+      },
+      {
+        "s": "BTC-PERPETUAL",
+        "m": "Deribit",
+        "f": -0.01164,
+        "b": 0.012818472182431631
+      },
+      {
+        "s": "ETH-PERPETUAL",
+        "m": "Deribit",
+        "f": -0.0024000000000000002,
+        "b": 0.006157846122277412
+      },
+      {
+        "s": "BTC-USD",
+        "m": "EVEDEX",
+        "f": -0.035075999999999996,
+        "b": 0.060081910796545325
+      },
+      {
+        "s": "ETH-USD",
+        "m": "EVEDEX",
+        "f": -0.016187,
+        "b": 0.034677668422135516
+      },
+      {
+        "s": "BTC_USDT",
+        "m": "Gate (Futures)",
+        "f": -0.01216,
+        "b": 0.060935776703154323
+      },
+      {
+        "s": "ETH_USDT",
+        "m": "Gate (Futures)",
+        "f": -0.00436,
+        "b": 0.041716532740632584
+      },
+      {
+        "s": "ZEC_USDT",
+        "m": "Gate (Futures)",
+        "f": -0.00608,
+        "b": 0.0664291493378321
+      },
+      {
+        "s": "HYPE-USD",
+        "m": "Hyperliquid (Futures)",
+        "f": -0.00071827,
+        "b": 0.054863794666275785
+      },
+      {
+        "s": "XYZ:ANT-USD",
+        "m": "Hyperliquid (Futures)",
+        "f": -0.0072676500000000005,
+        "b": 0.10207286432160446
+      },
+      {
+        "s": "XYZ:NVDA-USD",
+        "m": "Hyperliquid (Futures)",
+        "f": 0.000625,
+        "b": -0.0389499104152149
+      },
+      {
+        "s": "XYZ:XYZ100-USD",
+        "m": "Hyperliquid (Futures)",
+        "f": -0.00106991,
+        "b": 0.045242044940431304
+      },
+      {
+        "s": "XBTUSDTM",
+        "m": "KuCoin Futures",
+        "f": -0.0031000000000000003,
+        "b": 0.04748835591451548
+      },
+      {
+        "s": "XAU_USDT",
+        "m": "MEXC (Futures)",
+        "f": 0.0036,
+        "b": -0.04890560132153061
+      },
+      {
+        "s": "BTC-USD-SWAP",
+        "m": "OKX (Futures)",
+        "f": -0.00030777810055,
+        "b": 0.06579589688297244
+      },
+      {
+        "s": "ETH-USD-SWAP",
+        "m": "OKX (Futures)",
+        "f": -0.00204139330527,
+        "b": 0.0650208408905833
+      },
+      {
+        "s": "BTC-PERP",
+        "m": "Phemex (Futures)",
+        "f": -0.009082,
+        "b": 0.034713500826568204
+      },
+      {
+        "s": "ETH-PERPUSDT",
+        "m": "Tapbit (Futures)",
+        "f": -0.001,
+        "b": 0.000683900971138757
+      },
+      {
+        "s": "BTC_PERP",
+        "m": "WhiteBIT Futures",
+        "f": 0.001266,
+        "b": -0.019711575145617482
+      },
+      {
+        "s": "ETH_PERP",
+        "m": "WhiteBIT Futures",
+        "f": 0.01,
+        "b": -0.06558272988113378
+      },
+      {
+        "s": "SOL_PERP",
+        "m": "WhiteBIT Futures",
+        "f": -0.008797,
+        "b": 0.06932409012131567
+      }
+    ]
+  },
+  {
+    "ts": "2026-12-14T16:39:56.459Z",
+    "anchoredAt": "2026-12-14T16:40:03Z",
+    "sha256": "7ab58f1d58565d7899f513367c7e93245194007948a106a12a1993d93e85b5f6",
+    "tx": "1dfed85c27c234a4d6a3189be798f6b773df25506076951b73ce9e879ad264a2",
+    "account": "GBJ2JNMAWGOXJ7DXKF3WJMVJU7ZJYLVKC4A47R3YXJBNISRYJPTEKDLS",
+    "network": "testnet",
+    "explorer": "https://stellar.expert/explorer/testnet/tx/1dfed85c27c234a4d6a3189be798f6b773df25506076951b73ce9e879ad264a2",
+    "snapshotFile": "snapshots/7ab58f1d5856.json",
+    "metrics": {
+      "contracts": 100,
+      "alerts": 49,
+      "extremeFunding": 2,
+      "basisExtremes": 2,
+      "divergences": 48,
+      "medianFunding": 0.0005,
+      "maxAbsFunding": {
+        "s": "SOXL-USDT-PERPETUAL",
+        "m": "OrangeX Futures",
+        "f": 0.22669999999999998
+      },
+      "maxAbsBasis": {
+        "s": "SKHYNIXUSDT",
+        "m": "Binance (Futures)",
+        "b": 0.581531713649854
+      }
+    },
+    "alerts": [
+      {
+        "s": "ANTUSDT",
+        "m": "Binance (Futures)",
+        "f": -0.059013,
+        "b": 0.1739668743591742
+      },
+      {
+        "s": "BNBUSDT",
+        "m": "Binance (Futures)",
+        "f": 0.005461,
+        "b": -0.05067363850554915
+      },
+      {
+        "s": "BTCUSD_PERP",
+        "m": "Binance (Futures)",
+        "f": -0.001273,
+        "b": 0.05559428354550153
+      },
+      {
+        "s": "BTCUSDC",
+        "m": "Binance (Futures)",
+        "f": -0.004726,
+        "b": 0.055394921432647085
+      },
+      {
+        "s": "BTCUSDT",
+        "m": "Binance (Futures)",
+        "f": -0.000389,
+        "b": 0.06961528124126805
+      },
+      {
+        "s": "ETHUSD_PERP",
+        "m": "Binance (Futures)",
+        "f": -0.000023,
+        "b": 0.07031077744732615
+      },
+      {
+        "s": "ETHUSDC",
+        "m": "Binance (Futures)",
+        "f": -0.006305,
+        "b": 0.05563345175353862
+      },
+      {
+        "s": "GOOGLUSDT",
+        "m": "Binance (Futures)",
+        "f": 0.010001999999999999,
+        "b": -0.03694105255403234
+      },
+      {
+        "s": "NVDAUSDT",
+        "m": "Binance (Futures)",
+        "f": 0.0113,
+        "b": -0.07502083202264773
+      },
+      {
+        "s": "SKHYNIXUSDT",
+        "m": "Binance (Futures)",
+        "f": 0,
+        "b": 0.581531713649854
+      },
+      {
+        "s": "XAGUSDT",
+        "m": "Binance (Futures)",
+        "f": 0.00349,
+        "b": -0.08688342030360394
+      },
+      {
+        "s": "XAUUSDT",
+        "m": "Binance (Futures)",
+        "f": 0.003867,
+        "b": -0.06118635863437494
+      },
+      {
+        "s": "XRPUSDT",
+        "m": "Binance (Futures)",
+        "f": -0.0039959999999999996,
+        "b": 0.0796705300169294
+      },
+      {
+        "s": "BTCF0:USTF0",
+        "m": "Bitfinex (Futures)",
+        "f": 0.012784,
+        "b": -0.05955067675582834
+      },
+      {
+        "s": "ETHUSDT",
+        "m": "Bybit (Futures)",
+        "f": -0.000173,
+        "b": 0.06688686466098201
+      },
+      {
+        "s": "SOLUSDT",
+        "m": "Bybit (Futures)",
+        "f": -0.002611,
+        "b": 0.07160321341251122
+      },
+      {
+        "s": "BTC-PERPUSDT",
+        "m": "BYDFi (Futures)",
+        "f": -0.00030000000000000003,
+        "b": 0.05291389117661485
+      },
+      {
+        "s": "BTC/USDC",
+        "m": "CoinW (Futures)",
+        "f": -0.006489,
+        "b": 0.05612953758223752
+      },
+      {
+        "s": "ETH/USDC",
+        "m": "CoinW (Futures)",
+        "f": -0.011515,
+        "b": 0.06069384095454043
+      },
+      {
+        "s": "BTC-PERPETUAL",
+        "m": "Deribit",
+        "f": -0.011756,
+        "b": 0.03661947771870573
+      },
+      {
+        "s": "ETH-PERPETUAL",
+        "m": "Deribit",
+        "f": -0.0024000000000000002,
+        "b": 0.03657190173888854
+      },
+      {
+        "s": "BTC-USD",
+        "m": "EVEDEX",
+        "f": -0.035075999999999996,
+        "b": 0.039440797742501595
+      },
+      {
+        "s": "ETH-USD",
+        "m": "EVEDEX",
+        "f": -0.016187,
+        "b": 0.024594880687253663
+      },
+      {
+        "s": "BTC_USDT",
+        "m": "Gate (Futures)",
+        "f": -0.00039999999999999996,
+        "b": 0.05185061900676327
+      },
+      {
+        "s": "HYPE-USD",
+        "m": "Hyperliquid (Futures)",
+        "f": -0.00071827,
+        "b": 0.07763702295563894
+      },
+      {
+        "s": "XYZ:ANT-USD",
+        "m": "Hyperliquid (Futures)",
+        "f": -0.0072676500000000005,
+        "b": 0.047404598246031666
+      },
+      {
+        "s": "XYZ:NVDA-USD",
+        "m": "Hyperliquid (Futures)",
+        "f": 0.000625,
+        "b": -0.007862871520683375
+      },
+      {
+        "s": "XYZ:XYZ100-USD",
+        "m": "Hyperliquid (Futures)",
+        "f": -0.00106991,
+        "b": 0.08722032612817596
+      },
+      {
+        "s": "BTC_USDT",
+        "m": "KCEX (Futures)",
+        "f": -0.00030000000000000003,
+        "b": 0.033926224331293754
+      },
+      {
+        "s": "PF_XBTUSD",
+        "m": "Kraken (Futures)",
+        "f": -0.0014994551986788466,
+        "b": 0.00744882931722187
+      },
+      {
+        "s": "XBTUSDTM",
+        "m": "KuCoin Futures",
+        "f": -0.003,
+        "b": 0.05532630357135299
+      },
+      {
+        "s": "XAU_USDT",
+        "m": "MEXC (Futures)",
+        "f": 0.0036,
+        "b": -0.04890560132153061
+      },
+      {
+        "s": "BTC-USD-SWAP",
+        "m": "OKX (Futures)",
+        "f": -0.0005956493072199999,
+        "b": 0.04783156456193858
+      },
+      {
+        "s": "ETH-USD-SWAP",
+        "m": "OKX (Futures)",
+        "f": -0.00195465808123,
+        "b": 0.05036879618577242
+      },
+      {
+        "s": "SOXL-USDT-PERPETUAL",
+        "m": "OrangeX Futures",
+        "f": 0.22669999999999998,
+        "b": -0.20503807850029374
+      },
+      {
+        "s": "ZEC-USDT-PERPETUAL",
+        "m": "OrangeX Futures",
+        "f": 0.0101,
+        "b": -0.060215053763434986
+      },
+      {
+        "s": "BTC_USDT",
+        "m": "Ourbit (Futures)",
+        "f": -0.00030000000000000003,
+        "b": 0.04459484833484427
+      },
+      {
+        "s": "ETH_USDT",
+        "m": "Ourbit (Futures)",
+        "f": 0.0009,
+        "b": -0.0006892986386345618
+      },
+      {
+        "s": "BTC-PERP",
+        "m": "Phemex (Futures)",
+        "f": 0.00046600000000000005,
+        "b": -0.036073625391241336
+      },
+      {
+        "s": "BTC-PERPUSDT",
+        "m": "Tapbit (Futures)",
+        "f": -0.00019999999999999998,
+        "b": 0.0004267276602673654
+      },
+      {
+        "s": "SKHYNIX-PERPUSDT",
+        "m": "Tapbit (Futures)",
+        "f": 0.0039,
+        "b": -0.027266381642090567
+      },
+      {
+        "s": "BTC-SWAP-USDT",
+        "m": "Toobit Futures",
+        "f": -0.000389,
+        "b": 0.025992594844756488
+      },
+      {
+        "s": "SOL-SWAP-USDT",
+        "m": "Toobit Futures",
+        "f": 0.0016920000000000001,
+        "b": -0.011280953212287108
+      },
+      {
+        "s": "BTC-USDT",
+        "m": "WEEX (Futures)",
+        "f": 0.00001701,
+        "b": -0.007653923592578553
+      },
+      {
+        "s": "CEG-USDT",
+        "m": "WEEX (Futures)",
+        "f": 0.000001,
+        "b": -0.11436801084378609
+      },
+      {
+        "s": "XAU-USDT",
+        "m": "WEEX (Futures)",
+        "f": 0.00000983,
+        "b": -0.011702495353016285
+      },
+      {
+        "s": "SOL_PERP",
+        "m": "WhiteBIT Futures",
+        "f": -0.005536,
+        "b": 0.06985679357317351
+      },
+      {
+        "s": "BTC_USDT",
+        "m": "XT.COM (Derivatives)",
+        "f": -0.00038500000000000003,
+        "b": 0.015171307596471999
+      },
+      {
+        "s": "ETH_USDT",
+        "m": "XT.COM (Derivatives)",
+        "f": 0.000696,
+        "b": -0.02164964912523276
+      }
+    ]
+  },
+  {
+    "ts": "2026-12-14T17:31:58.281Z",
+    "anchoredAt": "2026-12-14T17:32:03Z",
+    "sha256": "9cd60a2c5ebcfac71d34dd1ec464a8a4f1451e89fbfd0f7a3fd7727b3f9c9185",
+    "tx": "3406e803b139caf3cdd10bd233fe345f823dd366de783d2cd583c9d04c75a500",
+    "account": "GBJ2JNMAWGOXJ7DXKF3WJMVJU7ZJYLVKC4A47R3YXJBNISRYJPTEKDLS",
+    "network": "testnet",
+    "explorer": "https://stellar.expert/explorer/testnet/tx/3406e803b139caf3cdd10bd233fe345f823dd366de783d2cd583c9d04c75a500",
+    "snapshotFile": "snapshots/9cd60a2c5ebc.json",
+    "metrics": {
+      "contracts": 100,
+      "alerts": 41,
+      "extremeFunding": 2,
+      "basisExtremes": 1,
+      "divergences": 41,
+      "medianFunding": 0.00039999999999999996,
+      "maxAbsFunding": {
+        "s": "SOXL-USDT-PERPETUAL",
+        "m": "OrangeX Futures",
+        "f": 0.1627
+      },
+      "maxAbsBasis": {
+        "s": "SKHYNIXUSDT",
+        "m": "Binance (Futures)",
+        "b": 0.46069479377206357
+      }
+    },
+    "alerts": [
+      {
+        "s": "ANTUSDT",
+        "m": "Binance (Futures)",
+        "f": -0.067086,
+        "b": 0.0656585293883078
+      },
+      {
+        "s": "BNBUSDT",
+        "m": "Binance (Futures)",
+        "f": 0.003064,
+        "b": -0.04826520663759134
+      },
+      {
+        "s": "BTCUSD_PERP",
+        "m": "Binance (Futures)",
+        "f": -0.000163,
+        "b": 0.029141827586952745
+      },
+      {
+        "s": "BTCUSDC",
+        "m": "Binance (Futures)",
+        "f": -0.00382,
+        "b": 0.04949656084475063
+      },
+      {
+        "s": "BTCUSDT",
+        "m": "Binance (Futures)",
+        "f": -0.00010899999999999999,
+        "b": 0.02696108684574635
+      },
+      {
+        "s": "ETHUSD_PERP",
+        "m": "Binance (Futures)",
+        "f": -0.000079,
+        "b": 0.02471814597436674
+      },
+      {
+        "s": "ETHUSDC",
+        "m": "Binance (Futures)",
+        "f": -0.005412999999999999,
+        "b": 0.07173929888020873
+      },
+      {
+        "s": "GOOGLUSDT",
+        "m": "Binance (Futures)",
+        "f": 0.005723,
+        "b": -0.06255056233813822
+      },
+      {
+        "s": "NVDAUSDT",
+        "m": "Binance (Futures)",
+        "f": 0.007843000000000001,
+        "b": -0.02308607675736271
+      },
+      {
+        "s": "SKHYNIXUSDT",
+        "m": "Binance (Futures)",
+        "f": -0.02293,
+        "b": 0.46069479377206357
+      },
+      {
+        "s": "XAGUSDT",
+        "m": "Binance (Futures)",
+        "f": 0.007161,
+        "b": -0.09960444020052157
+      },
+      {
+        "s": "XAUUSDT",
+        "m": "Binance (Futures)",
+        "f": 0.005104,
+        "b": -0.06570248932193605
+      },
+      {
+        "s": "XRPUSDT",
+        "m": "Binance (Futures)",
+        "f": -0.005165,
+        "b": 0.09000783699059536
+      },
+      {
+        "s": "BTCF0:USTF0",
+        "m": "Bitfinex (Futures)",
+        "f": 0.012784,
+        "b": -0.08077411628852224
+      },
+      {
+        "s": "ETHUSDT_UMCBL",
+        "m": "Bitget Futures",
+        "f": -0.0007999999999999999,
+        "b": 0.03170365124900485
+      },
+      {
+        "s": "BTC_USDT",
+        "m": "Bitunix Futures",
+        "f": -0.00042699999999999997,
+        "b": 0.01476564355736764
+      },
+      {
+        "s": "SOLUSDT",
+        "m": "Bybit (Futures)",
+        "f": -0.007182,
+        "b": 0.06854130052724337
+      },
+      {
+        "s": "BTC-PERPUSDT",
+        "m": "BYDFi (Futures)",
+        "f": -0.00019999999999999998,
+        "b": 0.044322539617293856
+      },
+      {
+        "s": "ETH/USDC",
+        "m": "CoinW (Futures)",
+        "f": -0.000984,
+        "b": 0.06990393399961178
+      },
+      {
+        "s": "ETH-PERPETUAL",
+        "m": "Deribit",
+        "f": -0.0024000000000000002,
+        "b": 0.028412043934727273
+      },
+      {
+        "s": "BTC-USD",
+        "m": "EVEDEX",
+        "f": -0.035075999999999996,
+        "b": 0.022609531592595197
+      },
+      {
+        "s": "ETH-USD",
+        "m": "EVEDEX",
+        "f": -0.016187,
+        "b": 0.010287410669768154
+      },
+      {
+        "s": "HYPE_USDT",
+        "m": "Gate (Futures)",
+        "f": -0.0015699999999999998,
+        "b": 0.09826664089180996
+      },
+      {
+        "s": "ZEC_USDT",
+        "m": "Gate (Futures)",
+        "f": -0.01059,
+        "b": 0.08547380641415496
+      },
+      {
+        "s": "HYPE-USD",
+        "m": "Hyperliquid (Futures)",
+        "f": 0.00007659999999999999,
+        "b": -0.00402265559632624
+      },
+      {
+        "s": "XYZ:ANT-USD",
+        "m": "Hyperliquid (Futures)",
+        "f": -0.00544452,
+        "b": 0.0637297857085942
+      },
+      {
+        "s": "XYZ:NVDA-USD",
+        "m": "Hyperliquid (Futures)",
+        "f": 0.0008502799999999999,
+        "b": -0.04786979415988692
+      },
+      {
+        "s": "XYZ:XYZ100-USD",
+        "m": "Hyperliquid (Futures)",
+        "f": -0.00130343,
+        "b": 0.057356989905169777
+      },
+      {
+        "s": "BTC_USDT",
+        "m": "MEXC (Futures)",
+        "f": -0.00030000000000000003,
+        "b": 0.033799177268134244
+      },
+      {
+        "s": "XAU_USDT",
+        "m": "MEXC (Futures)",
+        "f": 0.0044,
+        "b": -0.0706819856452841
+      },
+      {
+        "s": "ETH-USD-SWAP",
+        "m": "OKX (Futures)",
+        "f": -0.0032683477292500002,
+        "b": 0.0699969506278928
+      },
+      {
+        "s": "ETH-USDT-SWAP",
+        "m": "OKX (Futures)",
+        "f": -0.00007510341063,
+        "b": 0.0900252070579731
+      },
+      {
+        "s": "SOXL-USDT-PERPETUAL",
+        "m": "OrangeX Futures",
+        "f": 0.1627,
+        "b": -0.18656716417908947
+      },
+      {
+        "s": "BTC_USDT",
+        "m": "Ourbit (Futures)",
+        "f": -0.00019999999999999998,
+        "b": 0.020125980070985143
+      },
+      {
+        "s": "BTC-PERPUSDT",
+        "m": "Tapbit (Futures)",
+        "f": -0.00019999999999999998,
+        "b": 0.017986189176171417
+      },
+      {
+        "s": "ETH-PERPUSDT",
+        "m": "Tapbit (Futures)",
+        "f": 0.0012000000000000001,
+        "b": -0.01246356139343057
+      },
+      {
+        "s": "BTC-SWAP-USDT",
+        "m": "Toobit Futures",
+        "f": -0.00010899999999999999,
+        "b": 0.008291995156903008
+      },
+      {
+        "s": "BTC-USDT",
+        "m": "WEEX (Futures)",
+        "f": 0.00001701,
+        "b": -0.036180069705510194
+      },
+      {
+        "s": "ETH-USDT",
+        "m": "WEEX (Futures)",
+        "f": 0.00004949,
+        "b": -0.03807888560410107
+      },
+      {
+        "s": "XAU-USDT",
+        "m": "WEEX (Futures)",
+        "f": 0.00000983,
+        "b": -0.016920797024120075
+      },
+      {
+        "s": "ETH_PERP",
+        "m": "WhiteBIT Futures",
+        "f": 0.01,
+        "b": -0.0006923242015764848
+      }
+    ]
+  },
+  {
+    "ts": "2026-12-14T18:01:55.660Z",
+    "anchoredAt": "2026-12-14T18:02:08Z",
+    "sha256": "cc9c7f58d32e0818a622a1b18f7c7266e31e63fdc3701250998c9886d020ea31",
+    "tx": "5bbd09002156d7974576615b9844aff742bf77c10514124b4f303a647d629edc",
+    "account": "GBJ2JNMAWGOXJ7DXKF3WJMVJU7ZJYLVKC4A47R3YXJBNISRYJPTEKDLS",
+    "network": "testnet",
+    "explorer": "https://stellar.expert/explorer/testnet/tx/5bbd09002156d7974576615b9844aff742bf77c10514124b4f303a647d629edc",
+    "snapshotFile": "snapshots/cc9c7f58d32e.json",
+    "metrics": {
+      "contracts": 100,
+      "alerts": 34,
+      "extremeFunding": 2,
+      "basisExtremes": 0,
+      "divergences": 34,
+      "medianFunding": 0.0008502799999999999,
+      "maxAbsFunding": {
+        "s": "SOXL-USDT-PERPETUAL",
+        "m": "OrangeX Futures",
+        "f": 0.11
+      },
+      "maxAbsBasis": {
+        "s": "ANTUSDT",
+        "m": "Binance (Futures)",
+        "b": 0.16636449044586252
+      }
+    },
+    "alerts": [
+      {
+        "s": "ANTUSDT",
+        "m": "Binance (Futures)",
+        "f": -0.062155,
+        "b": 0.16636449044586252
+      },
+      {
+        "s": "BNBUSDT",
+        "m": "Binance (Futures)",
+        "f": 0.001546,
+        "b": -0.05467166001938498
+      },
+      {
+        "s": "BTCUSDC",
+        "m": "Binance (Futures)",
+        "f": -0.003164,
+        "b": 0.03665434381982817
+      },
+      {
+        "s": "ETHUSDC",
+        "m": "Binance (Futures)",
+        "f": -0.004899,
+        "b": 0.05937598446532168
+      },
+      {
+        "s": "GOOGLUSDT",
+        "m": "Binance (Futures)",
+        "f": 0.002933,
+        "b": -0.053359249389296065
+      },
+      {
+        "s": "NVDAUSDT",
+        "m": "Binance (Futures)",
+        "f": 0.0057280000000000005,
+        "b": -0.03966219044576284
+      },
+      {
+        "s": "SKHYNIXUSDT",
+        "m": "Binance (Futures)",
+        "f": -0.029213999999999997,
+        "b": 0.15487839702700498
+      },
+      {
+        "s": "XAGUSDT",
+        "m": "Binance (Futures)",
+        "f": 0.008213999999999999,
+        "b": -0.07449256001900932
+      },
+      {
+        "s": "XAUUSDT",
+        "m": "Binance (Futures)",
+        "f": 0.005508,
+        "b": -0.06038295753420793
+      },
+      {
+        "s": "XRPUSDT",
+        "m": "Binance (Futures)",
+        "f": -0.005655,
+        "b": 0.026828309305366525
+      },
+      {
+        "s": "BTCF0:USTF0",
+        "m": "Bitfinex (Futures)",
+        "f": 0.012784,
+        "b": -0.08720743883104846
+      },
+      {
+        "s": "ETHUSDT_UMCBL",
+        "m": "Bitget Futures",
+        "f": -0.0009,
+        "b": 0.041902683734052544
+      },
+      {
+        "s": "SOLUSDT",
+        "m": "Bybit (Futures)",
+        "f": -0.006891,
+        "b": 0.06516379006692327
+      },
+      {
+        "s": "ETH/USDC",
+        "m": "CoinW (Futures)",
+        "f": -0.0029349999999999997,
+        "b": 0.0583653532146051
+      },
+      {
+        "s": "BTCUSD-PERP",
+        "m": "Crypto.com Exchange (Futures)",
+        "f": -0.0003915,
+        "b": 0.0036480608410805245
+      },
+      {
+        "s": "ETHUSD-PERP",
+        "m": "Crypto.com Exchange (Futures)",
+        "f": -0.0013162999999999998,
+        "b": 0.001389216898433089
+      },
+      {
+        "s": "BTC-USD",
+        "m": "EVEDEX",
+        "f": -0.035075999999999996,
+        "b": 0.05714430236224304
+      },
+      {
+        "s": "ETH-USD",
+        "m": "EVEDEX",
+        "f": -0.016187,
+        "b": 0.04693074679923328
+      },
+      {
+        "s": "HYPE_USDT",
+        "m": "Gate (Futures)",
+        "f": -0.00142,
+        "b": 0.07703665660910608
+      },
+      {
+        "s": "BTC-USD",
+        "m": "Hyperliquid (Futures)",
+        "f": 0.00125,
+        "b": -0.01929425888607812
+      },
+      {
+        "s": "SOL-USD",
+        "m": "Hyperliquid (Futures)",
+        "f": 0.00125,
+        "b": -0.0017598197944489467
+      },
+      {
+        "s": "XYZ:ANT-USD",
+        "m": "Hyperliquid (Futures)",
+        "f": -0.00544452,
+        "b": 0.07922674694976574
+      },
+      {
+        "s": "XYZ:NVDA-USD",
+        "m": "Hyperliquid (Futures)",
+        "f": 0.0008502799999999999,
+        "b": -0.0719079578140008
+      },
+      {
+        "s": "XYZ:SP500-USD",
+        "m": "Hyperliquid (Futures)",
+        "f": 0.00025246,
+        "b": -0.012820878087702579
+      },
+      {
+        "s": "XYZ:XYZ100-USD",
+        "m": "Hyperliquid (Futures)",
+        "f": -0.00130343,
+        "b": 0.0573921028466483
+      },
+      {
+        "s": "XAU_USDT",
+        "m": "MEXC (Futures)",
+        "f": 0.0053,
+        "b": -0.04826439069615198
+      },
+      {
+        "s": "ETH-USD-SWAP",
+        "m": "OKX (Futures)",
+        "f": -0.00385176221498,
+        "b": 0.06600384906656978
+      },
+      {
+        "s": "ETH-USDT-SWAP",
+        "m": "OKX (Futures)",
+        "f": -0.00116103910064,
+        "b": 0.07776697680876897
+      },
+      {
+        "s": "SOXL-USDT-PERPETUAL",
+        "m": "OrangeX Futures",
+        "f": 0.11,
+        "b": -0.06191950464395053
+      },
+      {
+        "s": "BTC/USDT",
+        "m": "PrimeXBT",
+        "f": 0.0007,
+        "b": -0.007505913587633685
+      },
+      {
+        "s": "SKHYNIX-PERPUSDT",
+        "m": "Tapbit (Futures)",
+        "f": -0.0302,
+        "b": 0.004437295468407967
+      },
+      {
+        "s": "BTC_PERP",
+        "m": "WhiteBIT Futures",
+        "f": -0.017464999999999998,
+        "b": 0.05234793354387241
+      },
+      {
+        "s": "ETH_PERP",
+        "m": "WhiteBIT Futures",
+        "f": 0.01,
+        "b": -0.0013880213755279205
+      },
+      {
+        "s": "SOL_PERP",
+        "m": "WhiteBIT Futures",
+        "f": -0.002144,
+        "b": 0.05282620179609287
+      }
+    ]
+  }
+]

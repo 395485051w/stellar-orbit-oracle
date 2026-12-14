@@ -1,0 +1,9 @@
+This is Orbit Funding Oracle, built for Stellar Hacks Full Orbit. It anchors perpetual funding rate and basis crowding snapshots on Stellar, so anyone can verify later exactly what the monitor showed.
+
+Dashboards show positioning now, but their history is editable. Alerts can be rewritten, backtests can be cherry picked, and nobody can prove what the data said at the time.
+
+Every hour, the oracle snapshots the top one hundred perpetual contracts from CoinGecko, computes crowding alerts for extreme funding, basis extremes, and funding versus basis divergence, hashes the snapshot with SHA 256, and writes that hash to a Stellar testnet account.
+
+The dashboard shows the latest anchored snapshot, its alerts, the alert trend, and the full anchored history with links to each transaction on stellar expert. In the latest snapshot there were dozens of crowding alerts across one hundred contracts.
+
+Verification is one command. Re hash an archived snapshot and compare it with the hash inside the anchoring transaction. If a single funding rate were edited after the fact, it would not match. Testnet only, no real funds, and the whole pipeline is open source.
